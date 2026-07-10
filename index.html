@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAKURA — An Ink &amp; Bloom Atelier</title>
+  <meta name="description" content="SAKURA — a Kyoto ink & bloom atelier. Where a single brushstroke becomes spring. An ink-and-watercolor scrollytelling experience.">
+  <meta property="og:title" content="SAKURA — An Ink &amp; Bloom Atelier">
+  <meta property="og:description" content="Where a single brushstroke becomes spring.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#f4efe4">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23b3312e'/%3E%3Ctext x='16' y='23' font-size='18' fill='%23f4efe4' text-anchor='middle' font-family='serif'%3E桜%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Noto+Serif+JP:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+
+  <!-- shared SVG filters for brush & watercolor edges -->
+  <svg width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="brush" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="6"/>
+      </filter>
+      <filter id="brush-soft" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.35" numOctaves="2" seed="11" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="10"/>
+      </filter>
+      <filter id="wash" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur stdDeviation="7"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="2" seed="3" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="24"/>
+      </filter>
+      <filter id="wash-heavy" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur stdDeviation="12"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="5" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="34"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <canvas id="petals" aria-hidden="true"></canvas>
+
+  <header class="site-head">
+    <a class="brand" href="#top" aria-label="Sakura — top of page">
+      <span class="brand-kanji">桜</span>
+      <span class="brand-latin">S A K U R A</span>
+    </a>
+    <nav aria-label="Primary">
+      <a href="#garden">GARDEN</a>
+      <a href="#craft">CRAFT</a>
+      <a href="#spirit">SPIRIT</a>
+      <a class="visit" href="#visit">VISIT</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ======================= HERO ======================= -->
+    <section class="hero">
+      <svg class="hero-branch" viewBox="0 0 1200 700" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+        <g filter="url(#brush)" fill="none" stroke="#241c15" stroke-linecap="round">
+          <path d="M1220 300 C1050 260 980 300 900 330 S760 400 660 380 S480 300 380 330 S250 420 170 470" stroke-width="16"/>
+          <path d="M900 330 C860 260 820 220 750 190 S640 150 560 160" stroke-width="9"/>
+          <path d="M750 190 C740 150 720 120 680 100" stroke-width="5"/>
+          <path d="M660 380 C640 440 600 480 540 505 S430 540 380 585" stroke-width="7"/>
+          <path d="M560 160 C520 150 480 155 450 175" stroke-width="4"/>
+          <path d="M380 330 C360 280 330 250 280 235" stroke-width="6"/>
+          <path d="M540 505 C520 540 510 570 515 610" stroke-width="4"/>
+          <path d="M980 288 C960 240 930 210 880 195" stroke-width="6"/>
+          <path d="M480 315 C466 350 462 385 470 420" stroke-width="4"/>
+        </g>
+        <!-- ink splatter -->
+        <g fill="#241c15" opacity="0.75">
+          <circle cx="705" cy="205" r="3"/><circle cx="588" cy="152" r="2"/><circle cx="905" cy="240" r="2.4"/>
+          <circle cx="430" cy="345" r="2"/><circle cx="330" cy="470" r="2.6"/><circle cx="545" cy="560" r="1.8"/>
+        </g>
+        <!-- sparse blossom accents -->
+        <g class="hero-blossoms">
+          <g transform="translate(760,180)"><use href="#blossom5" fill="#d77f95"/></g>
+          <g transform="translate(690,110) scale(0.8)"><use href="#blossom5" fill="#e8a7b8"/></g>
+          <g transform="translate(560,150) scale(0.7)"><use href="#blossom5" fill="#d77f95"/></g>
+          <g transform="translate(430,180) scale(0.65)"><use href="#blossom5" fill="#e8a7b8"/></g>
+          <g transform="translate(880,200) scale(0.9)"><use href="#blossom5" fill="#e8a7b8"/></g>
+          <g transform="translate(300,240) scale(0.75)"><use href="#blossom5" fill="#d77f95"/></g>
+          <g transform="translate(520,500) scale(0.8)"><use href="#blossom5" fill="#e8a7b8"/></g>
+          <g transform="translate(390,590) scale(0.6)"><use href="#blossom5" fill="#d77f95"/></g>
+        </g>
+        <defs>
+          <g id="blossom5">
+            <circle r="4.6" cx="0" cy="-6"/><circle r="4.6" cx="5.7" cy="-1.8"/><circle r="4.6" cx="3.5" cy="4.8"/>
+            <circle r="4.6" cx="-3.5" cy="4.8"/><circle r="4.6" cx="-5.7" cy="-1.8"/>
+            <circle r="2" cx="0" cy="0" fill="#8f2f3b"/>
+          </g>
+        </defs>
+      </svg>
+
+      <p class="hero-eyebrow reveal">AN INK &amp; BLOOM ATELIER</p>
+      <h1 class="hero-title reveal">SAKURA</h1>
+      <p class="hero-tag reveal"><em>Where a single brushstroke becomes spring.</em></p>
+
+      <div class="vertical-text left" aria-hidden="true">冬の筆、春を呼ぶ</div>
+      <div class="vertical-text right" aria-hidden="true">春の夢、墨に流る</div>
+
+      <div class="hanko" aria-hidden="true">
+        <svg viewBox="0 0 60 60"><rect x="2" y="2" width="56" height="56" rx="6" fill="#b3312e"/><text x="30" y="41" font-size="30" text-anchor="middle" fill="#f4efe4" font-family="'Noto Serif JP',serif">桜</text></svg>
+      </div>
+
+      <a class="scroll-hint" href="#wind" aria-label="Scroll to begin">
+        <span>S C R O L L</span>
+        <i></i>
+      </a>
+    </section>
+
+    <!-- ======================= 一 WIND ======================= -->
+    <section class="wind" id="wind">
+      <svg class="wind-tree" viewBox="0 0 900 640" preserveAspectRatio="xMaxYMid meet" aria-hidden="true">
+        <!-- watercolor canopy -->
+        <g filter="url(#wash-heavy)">
+          <ellipse cx="640" cy="180" rx="150" ry="95" fill="#e8a7b8" opacity="0.55"/>
+          <ellipse cx="520" cy="240" rx="120" ry="80" fill="#d77f95" opacity="0.42"/>
+          <ellipse cx="740" cy="260" rx="130" ry="90" fill="#e6b7c4" opacity="0.6"/>
+          <ellipse cx="620" cy="320" rx="170" ry="90" fill="#dd93a8" opacity="0.35"/>
+          <ellipse cx="800" cy="180" rx="90" ry="70" fill="#efc3cf" opacity="0.5"/>
+        </g>
+        <!-- trunk & branches -->
+        <g filter="url(#brush)" fill="none" stroke="#3a2e24" stroke-linecap="round">
+          <path d="M560 640 C570 540 590 460 640 400 S710 300 700 230" stroke-width="14"/>
+          <path d="M640 400 C600 360 560 340 500 330" stroke-width="7"/>
+          <path d="M700 230 C720 200 750 180 790 170" stroke-width="6"/>
+          <path d="M660 320 C700 300 740 300 780 310" stroke-width="5"/>
+          <path d="M500 330 C470 320 440 322 415 335" stroke-width="4"/>
+        </g>
+        <!-- watercolor ground wash -->
+        <g filter="url(#wash-heavy)">
+          <ellipse cx="620" cy="600" rx="260" ry="60" fill="#c9808f" opacity="0.4"/>
+          <ellipse cx="430" cy="620" rx="180" ry="46" fill="#b3312e" opacity="0.18"/>
+        </g>
+        <!-- stains -->
+        <g filter="url(#wash)">
+          <circle cx="300" cy="300" r="26" fill="#d77f95" opacity="0.25"/>
+          <circle cx="360" cy="470" r="14" fill="#d77f95" opacity="0.3"/>
+        </g>
+      </svg>
+
+      <div class="ink-card reveal">
+        <span class="no">一</span>
+        <h2>The wind turns the page.</h2>
+        <p>Scroll, and the petals let go — one breath of spring loosened from the branch at a time.</p>
+      </div>
+      <div class="vertical-text left dim" aria-hidden="true">花吹雪</div>
+    </section>
+
+    <!-- ======================= THE GARDEN ======================= -->
+    <section class="garden" id="garden">
+      <h2 class="garden-title reveal">The Garden</h2>
+
+      <div class="panel-row">
+        <figure class="panel reveal" data-parallax>
+          <svg viewBox="0 0 460 620" role="img" aria-label="Watercolor painting of an arched bridge over a quiet pond beside a pagoda">
+            <rect width="460" height="620" fill="#f7f2e8"/>
+            <!-- sky wash -->
+            <g filter="url(#wash-heavy)">
+              <ellipse cx="230" cy="90" rx="240" ry="90" fill="#f0d9df" opacity="0.7"/>
+              <ellipse cx="150" cy="150" rx="150" ry="70" fill="#e8a7b8" opacity="0.4"/>
+            </g>
+            <!-- canopy left -->
+            <g filter="url(#wash-heavy)">
+              <ellipse cx="110" cy="200" rx="95" ry="75" fill="#d77f95" opacity="0.6"/>
+              <ellipse cx="180" cy="150" rx="80" ry="60" fill="#e8a7b8" opacity="0.65"/>
+              <ellipse cx="70" cy="280" rx="70" ry="60" fill="#b76b7f" opacity="0.4"/>
+              <ellipse cx="330" cy="240" rx="90" ry="70" fill="#eab6c3" opacity="0.6"/>
+              <ellipse cx="395" cy="300" rx="70" ry="55" fill="#d77f95" opacity="0.45"/>
+            </g>
+            <!-- greens -->
+            <g filter="url(#wash-heavy)">
+              <ellipse cx="90" cy="420" rx="80" ry="40" fill="#7d8f6a" opacity="0.5"/>
+              <ellipse cx="380" cy="420" rx="70" ry="36" fill="#8fa079" opacity="0.5"/>
+            </g>
+            <!-- tree trunk -->
+            <g filter="url(#brush)" fill="none" stroke="#3a2e24" stroke-linecap="round">
+              <path d="M120 400 C130 330 150 280 190 240 S250 170 260 130" stroke-width="9"/>
+              <path d="M190 240 C160 220 130 215 105 220" stroke-width="5"/>
+            </g>
+            <!-- pagoda -->
+            <g fill="#4a3a30" filter="url(#brush-soft)">
+              <path d="M285 285 L345 285 L338 300 L292 300 Z"/>
+              <rect x="299" y="300" width="32" height="18"/>
+              <path d="M280 318 L350 318 L341 334 L289 334 Z"/>
+              <rect x="303" y="334" width="24" height="16"/>
+              <path d="M276 350 L354 350 L344 368 L286 368 Z"/>
+              <rect x="297" y="368" width="36" height="26"/>
+              <path d="M312 270 L318 270 L316 285 L314 285 Z"/>
+            </g>
+            <g fill="#8f2f3b" opacity="0.85" filter="url(#brush-soft)">
+              <rect x="305" y="303" width="20" height="4"/><rect x="307" y="337" width="16" height="4"/>
+            </g>
+            <!-- bridge -->
+            <g filter="url(#brush)" fill="none" stroke="#3a2e24" stroke-linecap="round">
+              <path d="M100 480 C160 430 300 430 360 480" stroke-width="8"/>
+              <path d="M110 500 C170 452 290 452 350 500" stroke-width="6"/>
+              <path d="M120 480 L124 500 M160 458 L163 478 M230 447 L230 468 M300 458 L297 478 M340 480 L336 500" stroke-width="3.4"/>
+            </g>
+            <!-- pond -->
+            <g filter="url(#wash-heavy)">
+              <ellipse cx="230" cy="545" rx="190" ry="46" fill="#a9bfc4" opacity="0.55"/>
+              <ellipse cx="230" cy="560" rx="150" ry="30" fill="#8ba7ae" opacity="0.4"/>
+            </g>
+            <!-- reflections -->
+            <g opacity="0.25" filter="url(#wash)">
+              <path d="M150 520 C200 505 260 505 310 520" stroke="#3a2e24" stroke-width="4" fill="none"/>
+              <ellipse cx="140" cy="540" rx="30" ry="8" fill="#d77f95"/>
+              <ellipse cx="330" cy="545" rx="34" ry="9" fill="#d77f95"/>
+            </g>
+            <!-- falling petal specks -->
+            <g fill="#d77f95" opacity="0.8">
+              <circle cx="200" cy="330" r="2.4"/><circle cx="260" cy="380" r="2"/><circle cx="170" cy="430" r="2.2"/>
+              <circle cx="310" cy="410" r="1.8"/><circle cx="240" cy="470" r="2"/>
+            </g>
+          </svg>
+          <figcaption class="visually-hidden">The Bridge of Quiet Water — original watercolor illustration</figcaption>
+        </figure>
+
+        <div class="panel-copy reveal">
+          <span class="no">二</span>
+          <h3>The Bridge of Quiet Water</h3>
+          <p>Cross slowly. The pond below holds every spring that ever was, and it is in no hurry to let one go.</p>
+          <a class="text-link" href="#craft">WALK THE GARDEN <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 三 TEMPLE ======================= -->
+    <section class="temple" id="craft">
+      <div class="panel-row flip">
+        <div class="panel-copy reveal">
+          <span class="no">三</span>
+          <h3>The Temple Above the Mist</h3>
+          <p>Higher than the birds, older than the fog. The mountain wears its blossoms the way monks wear silence.</p>
+          <a class="text-link" href="#spirit">CLIMB THE PATH <span aria-hidden="true">→</span></a>
+        </div>
+
+        <figure class="panel tall reveal" data-parallax>
+          <svg viewBox="0 0 460 620" role="img" aria-label="Watercolor painting of a temple on a misted mountain among cherry blossoms">
+            <rect width="460" height="620" fill="#f7f2e8"/>
+            <!-- far peaks -->
+            <g filter="url(#wash-heavy)">
+              <path d="M0 300 L110 140 L220 300 Z" fill="#b9b3ab" opacity="0.5"/>
+              <path d="M150 340 L300 90 L440 340 Z" fill="#8f867c" opacity="0.6"/>
+              <path d="M280 360 L390 220 L470 360 Z" fill="#a99f93" opacity="0.5"/>
+            </g>
+            <!-- main crag (ink) -->
+            <g filter="url(#brush-soft)">
+              <path d="M180 620 C190 480 200 420 240 350 C270 300 300 280 300 230 L330 260 C360 320 350 420 380 470 C400 510 420 570 420 620 Z" fill="#5c5148" opacity="0.9"/>
+              <path d="M205 620 C215 520 230 460 260 400" stroke="#241c15" stroke-width="5" fill="none"/>
+            </g>
+            <!-- temple -->
+            <g fill="#33261e" filter="url(#brush-soft)">
+              <path d="M252 330 L348 330 L336 352 L264 352 Z"/>
+              <rect x="272" y="352" width="56" height="22"/>
+              <path d="M258 374 L342 374 L332 394 L268 394 Z"/>
+              <rect x="278" y="394" width="44" height="20"/>
+              <path d="M296 312 L304 312 L302 330 L298 330 Z"/>
+            </g>
+            <g fill="#a33a35" filter="url(#brush-soft)" opacity="0.9">
+              <rect x="280" y="356" width="40" height="5"/><rect x="284" y="398" width="32" height="5"/>
+            </g>
+            <!-- mist bands -->
+            <g filter="url(#wash-heavy)" fill="#f7f2e8">
+              <ellipse cx="230" cy="430" rx="220" ry="34" opacity="0.85"/>
+              <ellipse cx="140" cy="500" rx="180" ry="30" opacity="0.75"/>
+              <ellipse cx="330" cy="545" rx="190" ry="30" opacity="0.8"/>
+            </g>
+            <!-- blossom clusters on slopes -->
+            <g filter="url(#wash-heavy)">
+              <ellipse cx="120" cy="470" rx="70" ry="40" fill="#d77f95" opacity="0.55"/>
+              <ellipse cx="330" cy="480" rx="80" ry="44" fill="#e8a7b8" opacity="0.6"/>
+              <ellipse cx="230" cy="560" rx="90" ry="40" fill="#d77f95" opacity="0.45"/>
+              <ellipse cx="60" cy="560" rx="60" ry="34" fill="#e8a7b8" opacity="0.5"/>
+            </g>
+            <!-- ink trees poking through -->
+            <g filter="url(#brush)" stroke="#241c15" fill="none" stroke-linecap="round">
+              <path d="M110 500 C115 470 125 450 140 440 M140 440 C130 432 118 430 108 434 M140 440 C150 430 162 428 172 432" stroke-width="3"/>
+              <path d="M330 512 C335 486 345 468 360 458 M360 458 C350 450 338 448 328 452" stroke-width="3"/>
+            </g>
+            <!-- birds -->
+            <g stroke="#241c15" stroke-width="2" fill="none" opacity="0.8">
+              <path d="M150 130 q6 -6 12 0 q6 -6 12 0"/>
+              <path d="M190 110 q5 -5 10 0 q5 -5 10 0"/>
+              <path d="M120 160 q4 -4 8 0 q4 -4 8 0"/>
+            </g>
+          </svg>
+          <figcaption class="visually-hidden">The Temple Above the Mist — original watercolor illustration</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ======================= SPIRIT / CAT ======================= -->
+    <section class="spirit" id="spirit">
+      <h2 class="reveal">The cat already knows.</h2>
+      <p class="spirit-tag reveal"><em>Stillness is not the absence of motion — it is motion, perfectly at rest.</em></p>
+
+      <div class="cat-stage">
+        <svg id="cat-scene" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Ink painting of a black cat sitting on a branch of red plum blossoms. Click the cat.">
+          <!-- branch -->
+          <g filter="url(#brush)" fill="none" stroke="#241c15" stroke-linecap="round">
+            <path d="M-20 300 C160 270 300 300 430 285 S650 240 800 255 S1050 280 1220 240" stroke-width="13"/>
+            <path d="M300 292 C280 250 250 225 210 210 M430 285 C450 240 480 215 520 205 M800 255 C790 210 770 185 735 172 M1000 265 C1020 225 1050 205 1090 200" stroke-width="5"/>
+            <path d="M210 210 C190 190 165 180 140 182 M520 205 C545 190 575 186 600 192" stroke-width="3.4"/>
+          </g>
+          <!-- red plum blossoms -->
+          <g class="plums">
+            <g transform="translate(215,205)"><use href="#plum" /></g>
+            <g transform="translate(140,182) scale(0.8)"><use href="#plum"/></g>
+            <g transform="translate(520,203) scale(0.9)"><use href="#plum"/></g>
+            <g transform="translate(600,190) scale(0.7)"><use href="#plum"/></g>
+            <g transform="translate(735,170) scale(0.85)"><use href="#plum"/></g>
+            <g transform="translate(1090,198) scale(0.8)"><use href="#plum"/></g>
+            <g transform="translate(320,296) scale(0.75)"><use href="#plum"/></g>
+            <g transform="translate(900,258) scale(0.7)"><use href="#plum"/></g>
+            <g transform="translate(1010,262) scale(0.85)"><use href="#plum"/></g>
+            <g transform="translate(430,282) scale(0.6)"><use href="#plum"/></g>
+          </g>
+          <defs>
+            <g id="plum">
+              <g fill="#c0392e">
+                <circle r="5" cx="0" cy="-7"/><circle r="5" cx="6.6" cy="-2.1"/><circle r="5" cx="4.1" cy="5.6"/>
+                <circle r="5" cx="-4.1" cy="5.6"/><circle r="5" cx="-6.6" cy="-2.1"/>
+              </g>
+              <circle r="2.2" fill="#7a1a14"/>
+              <g stroke="#7a1a14" stroke-width="0.8"><path d="M0 0 L0 -4M0 0 L3.5 2.5M0 0 L-3.5 2.5"/></g>
+            </g>
+          </defs>
+          <!-- the cat -->
+          <g id="cat" class="cat" tabindex="0" role="button" aria-label="A black cat — click to shake the blossoms">
+            <g filter="url(#brush-soft)">
+              <!-- tail (animated via CSS) -->
+              <path id="cat-tail" d="M690 262 C740 250 770 215 760 170" fill="none" stroke="#17120e" stroke-width="16" stroke-linecap="round"/>
+              <!-- body -->
+              <path d="M580 262 C575 215 600 175 640 168 C655 165 670 172 678 186 C690 210 692 235 690 262 Z" fill="#17120e"/>
+              <!-- haunch -->
+              <ellipse cx="662" cy="240" rx="34" ry="30" fill="#17120e"/>
+              <!-- head -->
+              <g id="cat-head">
+                <circle cx="612" cy="150" r="26" fill="#17120e"/>
+                <path d="M594 132 L588 108 L610 124 Z" fill="#17120e"/>
+                <path d="M630 132 L636 108 L614 124 Z" fill="#17120e"/>
+                <!-- eyes -->
+                <g class="cat-eyes">
+                  <ellipse class="eye" cx="603" cy="150" rx="4.6" ry="6"/>
+                  <ellipse class="eye" cx="622" cy="150" rx="4.6" ry="6"/>
+                </g>
+                <!-- whiskers -->
+                <g stroke="#f4efe4" stroke-width="1" opacity="0.5">
+                  <path d="M588 156 L566 152 M588 162 L568 164"/>
+                  <path d="M636 156 L658 152 M636 162 L656 164"/>
+                </g>
+              </g>
+              <!-- front legs -->
+              <path d="M596 262 L596 218 M612 262 L612 224" stroke="#17120e" stroke-width="12" stroke-linecap="round"/>
+            </g>
+          </g>
+          <!-- hanko -->
+          <g transform="translate(1120,330)">
+            <rect width="44" height="44" rx="5" fill="#b3312e"/>
+            <text x="22" y="20" font-size="15" text-anchor="middle" fill="#f4efe4" font-family="'Noto Serif JP',serif">姨</text>
+            <text x="22" y="38" font-size="15" text-anchor="middle" fill="#f4efe4" font-family="'Noto Serif JP',serif">槙</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ======================= FINALE ======================= -->
+    <section class="finale" id="visit">
+      <p class="welcome reveal">よ　う　こ　そ</p>
+      <h2 class="reveal">Come sit beneath the tree.</h2>
+      <p class="finale-line reveal">Open daily from first light until the lanterns burn low.</p>
+      <p class="finale-line reveal">Kyoto — and anywhere paper meets ink.</p>
+      <button class="begin-again reveal" type="button">BEGIN AGAIN</button>
+
+      <footer class="site-foot">
+        <span>© 2026 Sakura Atelier · <a href="mailto:971jawadahmed@gmail.com">971jawadahmed@gmail.com</a></span>
+        <span class="foot-seal" aria-hidden="true">桜</span>
+        <span>花鳥風月</span>
+      </footer>
+    </section>
+  </main>
+
+  <script src="./js/main.js"></script>
+</body>
+</html>
